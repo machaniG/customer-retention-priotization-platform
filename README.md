@@ -82,9 +82,65 @@ The system takes raw transactional data, automatically transforms it into custom
 The churn model detects the early warning signs, the clustering model gives the customer profile, and the CVL model adds the estimated value of the customer based history; the calculated estimated revenue-at-risk provides the risk score and ranking metric. Together, they form a retention priotization system that ranks customers based on expected value loss (revenue at risk) and highlights who to contact first and highlights key insights about their purchasing behavior. 
 
 
+## Database Schema
+
+Creating features and scores table schema can be found in `db/schema.py`
+
+### Customer features table
+```
+customer_features
+- id            primary_key
+- customer_id    references users/customers,
+- as_of_date      references training cuttoff date,
+- recency_days     last known customer bought
+- frequency  
+- tenure_days          how old is the customer 
+- gross_spend          total customer spend
+- avg_basket_quantity
+- avg_unique_items_per_basket
+- avg_basket_monetary_value
+- purchased_quantity
+- returned_quantity     how many units a customer has returned in lifetime
+- return_events         in how many return events
+- return_rate
+- avg_days_between
+- std_days_between
+- purchase_rate_monthly         how many transactions per month
+- lifetimes_frequency       frequency for lifetimes library
+- lifetimes_recency         recency for lifetimes library   
+- lifetimes_T               tenure for lifetimes library
+- lifetimes_monetary_value   monetary for lifetimes library
+```
+
+### Scores table
+```
+customer_scores
+- id  primary_key
+- customer_id          references users/customers
+- churn_risk            probability of churning from churn model
+- clv_6_month           estimated 6-months lifetime value from clv model      
+- clv_12_month          estimated 12-months lifetime value from clv model 
+- clv_tier              Bronze / Silver / Gold / Platinum rule-based assigned business meaning
+- segment               customer segment from clustering model
+- segment_label         Champions / Loyal / At-Risk / Inactive assigned business meaning
+- revenue_at_risk       calculated metric churn_risk x clv
+- scored_at             allows tracking score history across multiple runs
+- as_of_date            the feature observation date
+```
+
+
 ## Limitations
 
 - Results depend on data quality and available signals
 - In this dataset, customer value was a stronger driver and churn adds incremental improvement. In other settings with stronger churn signals, the uplift could be larger.
 - Performance is expected to improve with richer behavioral data
 - CLV is approximated using predicted purchase frequency and historical AOV, which introduces bias in absolute values. However, since the business objective is prioritization rather than exact forecasting, I evaluated the system based on its ability to rank customers by revenue-at-risk.
+
+
+## Tools used
+
+Postgresql db: For OLTP Database (check the db folder)
+Steamlit: Frontend UI (Check the streamlit_app  folder)
+Scikit-learn and lifetimes: Machine learning models (check models folder)
+LLMs and langchain: For LLM integration (check app and agents folders)
+Feature engineering in features folder
