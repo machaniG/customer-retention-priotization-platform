@@ -140,6 +140,7 @@ customer_scores
 ## Tools used
 
 Postgresql db: For feature and predictions storage Database (check the db folder)
+
 FastAPI: For backend (check app folder)
 
 Steamlit: Frontend UI (Check the streamlit_app  folder)
