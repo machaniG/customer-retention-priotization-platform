@@ -139,13 +139,14 @@ customer_scores
 
 ## Tools used
 
-Postgresql db: For OLTP Database (check the db folder)
+Postgresql db: For feature and predictions storage Database (check the db folder)
+FastAPI: For backend (check app folder)
 
 Steamlit: Frontend UI (Check the streamlit_app  folder)
 
 Scikit-learn and lifetimes: Machine learning models (check models folder)
 
-LLMs and langchain: For LLM integration (check app and agents folders)
+LLMs and langchain: For LLM integration (check agents folder)
 
 Feature engineering in features folder
 
